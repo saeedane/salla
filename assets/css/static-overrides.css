@@ -25,3 +25,36 @@ html body .site-footer .footer-col:not(#_) :is(p,a,li,span,.textwidget){font-siz
 .mw-success__box h2{font-size:22px;margin:0 0 8px}.mw-success__box p{margin:0 0 6px;color:#666;font-size:14px}
 .mw-success__box .mw-cart-cta-btn{display:inline-block;margin-top:18px}
 @keyframes mwfade{from{opacity:0}to{opacity:1}}@keyframes mwpop{from{transform:scale(.4)}to{transform:scale(1)}}
+
+/* ═══ تعديلات v2 ═══ */
+/* أيقونات المميزات */
+.service-icon-wrap{width:92px!important;height:92px!important}
+.service-icon-wrap .service-icon-img{width:56px;height:56px;object-fit:contain}
+/* صفحة السلة: مسافة عن الهيدر + شكل الخطوات */
+html body .salla-wc-main.woocommerce-cart{padding-top:3rem!important}
+.mw-cart-wrap{padding-top:0!important;margin-top:1.5rem}
+.mw-cart-header{margin-top:0}
+.mw-checkout-steps{display:flex!important;align-items:center;flex-wrap:wrap;gap:.75rem;margin-top:1rem;direction:rtl;font-size:14px}
+.mw-step{display:inline-flex;align-items:center;gap:.5rem;color:#8a8a8a;font-weight:600}
+.mw-step-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:#ececec;color:#666;font-size:12px;font-weight:700}
+.mw-step--active{color:var(--brand,#004d40)}
+.mw-step--active .mw-step-num{background:var(--brand,#004d40);color:#fff}
+.mw-step-sep{color:#bbb;transform:scaleX(-1)}
+/* جدول السلة: مسافة بين الصورة والاسم */
+.mw-cart-table td{vertical-align:middle!important}
+.mw-cart-table td.product-thumbnail{padding:.75rem .5rem .75rem 1.25rem!important;width:96px}
+.mw-cart-table td.product-name{padding-right:1rem!important}
+.mw-cart-table td.product-remove{padding:1rem .75rem!important;width:52px}
+.mw-cart-table .mw-cart-img-link{display:block;margin:0}
+.mw-cart-table .mw-cart-product-name{display:block;font-weight:700;margin-bottom:.25rem}
+.mw-cart-table dl.variation{margin:0}.mw-cart-table dl.variation dd{margin:0;color:#777;font-size:12px}
+.mw-cart-table .mw-qty{display:inline-flex!important;flex-direction:row;align-items:center;gap:.5rem}
+.mw-cart-table thead th,.mw-cart-table tbody td{text-align:right}
+.mw-cart-table .mw-cart-remove{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fdecec;color:#d33}
+/* صور العملاء */
+.testimonial-author .author-avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+/* صفحة إتمام الطلب: مسافة تحت الهيدر */
+.sco-page{padding-top:1.5rem}
+@media (max-width:767px){.mw-cart-table td.product-thumbnail{width:auto}}
+.mw-step-sep{transform:none!important}
+.mw-cart-wrap{margin-top:0!important}
