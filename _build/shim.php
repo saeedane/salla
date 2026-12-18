@@ -123,3 +123,13 @@ function get_term_by($f,$v,$t=''){return null;}
 
 function woocommerce_product_loop(){return true;} function wc_set_loop_prop(){} function get_query_var($k,$d=''){return $d;} function wc_get_page_permalink($p){return '/'.$p.'/';} function is_product_category(){return false;} function get_queried_object(){return null;}
 function checked($a,$b=true,$e=true){$r=((string)$a===(string)$b)?' checked="checked"':'';if($e)echo $r;return $r;} function selected($a,$b=true,$e=true){$r=((string)$a===(string)$b)?' selected="selected"':'';if($e)echo $r;return $r;}
+
+/* ── فلاتر المتجر: ألوان/مقاسات من بيانات المتجر ── */
+if(!function_exists('salla_get_shop_attribute_taxonomy_for_filter')){ function salla_get_shop_attribute_taxonomy_for_filter($t='color'){ return 'pa_'.$t; } }
+if(!function_exists('salla_resolve_attribute_filter_slugs')){ function salla_resolve_attribute_filter_slugs($v){ return array_values(array_filter(explode(',',(string)$v))); } }
+if(!function_exists('salla_filter_size_terms')){ function salla_filter_size_terms($t){ return $t; } }
+if(!function_exists('salla_get_shop_attribute_terms')){ function salla_get_shop_attribute_terms($tax){
+  $names=['أسود','أخضر','بني','بيج','عنابي','كحلي']; $o=[];
+  if($tax==='pa_color'){ foreach($GLOBALS['COLORS'] as $i=>$h){ $o[]=(object)['term_id'=>101+$i,'slug'=>ltrim($h,'#'),'name'=>$names[$i]??$h,'taxonomy'=>'pa_color']; } }
+  else { foreach(['S','M','L','XL'] as $s){ $o[]=(object)['term_id'=>0,'slug'=>$s,'name'=>$s,'taxonomy'=>'pa_size']; } }
+  return $o; } }

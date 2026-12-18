@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="/assets/css/theme.min.css?v=static1">
 <link rel="stylesheet" href="/assets/css/product-card.css?v=static1">
 <link rel="stylesheet" href="/assets/css/footer-row.css?v=static1">
+<link rel="stylesheet" href="/assets/css/static-overrides.css?v=static1">
 <style>@media (max-width: 767px){body.single-product .salla-single-main .single-thumbs-row .thumb{width:68px!important;height:68px!important;flex:0 0 68px!important}body.single-product .salla-single-main .single-main-img-wrap{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:3/2!important}body.single-product .salla-single-main .single-swatches{min-width:0;max-width:100%;column-gap:6px;row-gap:6px}body.single-product .salla-single-main .single-swatches .swatch{width:24px;height:24px;flex:0 0 24px}}</style>
 <style id="salla-customizer-css">
 /* ── Salla Customizer overrides ── */
@@ -1011,7 +1012,97 @@ function sallaToggleFilter(inputId, slug) {
   </div>
 </div>
 
+<!-- ── الألوان: تعرض فقط القيم الموجودة فعلاً في المنتجات ─────── -->
+<div class="filter-section">
+  <h3 class="filter-section-title">اللون</h3>
+  <div class="filter-swatches">
+            <button type="button"
+                class="filter-swatch"
+                style="background:#1f1f1f;"
+                title="أسود"
+                aria-label="أسود"
+                aria-pressed="false"
+                data-term-id="101"
+                onclick="sallaToggleFilter('mw-color-hidden','101')">
+        </button>
+              <button type="button"
+                class="filter-swatch"
+                style="background:#004d40;"
+                title="أخضر"
+                aria-label="أخضر"
+                aria-pressed="false"
+                data-term-id="102"
+                onclick="sallaToggleFilter('mw-color-hidden','102')">
+        </button>
+              <button type="button"
+                class="filter-swatch"
+                style="background:#8b5e3c;"
+                title="بني"
+                aria-label="بني"
+                aria-pressed="false"
+                data-term-id="103"
+                onclick="sallaToggleFilter('mw-color-hidden','103')">
+        </button>
+              <button type="button"
+                class="filter-swatch"
+                style="background:#c9a27e;"
+                title="بيج"
+                aria-label="بيج"
+                aria-pressed="false"
+                data-term-id="104"
+                onclick="sallaToggleFilter('mw-color-hidden','104')">
+        </button>
+              <button type="button"
+                class="filter-swatch"
+                style="background:#6d2b3a;"
+                title="عنابي"
+                aria-label="عنابي"
+                aria-pressed="false"
+                data-term-id="105"
+                onclick="sallaToggleFilter('mw-color-hidden','105')">
+        </button>
+              <button type="button"
+                class="filter-swatch"
+                style="background:#223a5e;"
+                title="كحلي"
+                aria-label="كحلي"
+                aria-pressed="false"
+                data-term-id="106"
+                onclick="sallaToggleFilter('mw-color-hidden','106')">
+        </button>
+        </div>
+</div>
 
+<!-- ── المقاس: تعرض فقط القيم الموجودة فعلاً في المنتجات ─────── -->
+<div class="filter-section">
+  <h3 class="filter-section-title">المقاس</h3>
+  <div class="filter-sizes">
+            <button type="button"
+                class="filter-size-btn"
+                aria-pressed="false"
+                data-term-id="0"
+                onclick="sallaToggleFilter('mw-size-hidden','S')">
+          S        </button>
+              <button type="button"
+                class="filter-size-btn"
+                aria-pressed="false"
+                data-term-id="0"
+                onclick="sallaToggleFilter('mw-size-hidden','M')">
+          M        </button>
+              <button type="button"
+                class="filter-size-btn"
+                aria-pressed="false"
+                data-term-id="0"
+                onclick="sallaToggleFilter('mw-size-hidden','L')">
+          L        </button>
+              <button type="button"
+                class="filter-size-btn"
+                aria-pressed="false"
+                data-term-id="0"
+                onclick="sallaToggleFilter('mw-size-hidden','XL')">
+          XL        </button>
+        </div>
+</div>
 
 <!-- ── التقييم ──────────────────────────────────────────────── -->
 <div class="filter-section">
@@ -1964,7 +2055,97 @@ function sallaToggleFilter(inputId, slug) {
   </div>
 </div>
 
+<!-- ── الألوان: تعرض فقط القيم الموجودة فعلاً في المنتجات ─────── -->
+<div class="filter-section">
+  <h3 class="filter-section-title">اللون</h3>
+  <div class="filter-swatches">
+            <button type="button"
+                class="filter-swatch"
+                style="background:#1f1f1f;"
+                title="أسود"
+                aria-label="أسود"
+                aria-pressed="false"
+                data-term-id="101"
+                onclick="sallaToggleFilter('mw-color-hidden','101')">
+        </button>
+              <button type="button"
+                class="filter-swatch"
+                style="background:#004d40;"
+                title="أخضر"
+                aria-label="أخضر"
+                aria-pressed="false"
+                data-term-id="102"
+                onclick="sallaToggleFilter('mw-color-hidden','102')">
+        </button>
+              <button type="button"
+                class="filter-swatch"
+                style="background:#8b5e3c;"
+                title="بني"
+                aria-label="بني"
+                aria-pressed="false"
+                data-term-id="103"
+                onclick="sallaToggleFilter('mw-color-hidden','103')">
+        </button>
+              <button type="button"
+                class="filter-swatch"
+                style="background:#c9a27e;"
+                title="بيج"
+                aria-label="بيج"
+                aria-pressed="false"
+                data-term-id="104"
+                onclick="sallaToggleFilter('mw-color-hidden','104')">
+        </button>
+              <button type="button"
+                class="filter-swatch"
+                style="background:#6d2b3a;"
+                title="عنابي"
+                aria-label="عنابي"
+                aria-pressed="false"
+                data-term-id="105"
+                onclick="sallaToggleFilter('mw-color-hidden','105')">
+        </button>
+              <button type="button"
+                class="filter-swatch"
+                style="background:#223a5e;"
+                title="كحلي"
+                aria-label="كحلي"
+                aria-pressed="false"
+                data-term-id="106"
+                onclick="sallaToggleFilter('mw-color-hidden','106')">
+        </button>
+        </div>
+</div>
 
+<!-- ── المقاس: تعرض فقط القيم الموجودة فعلاً في المنتجات ─────── -->
+<div class="filter-section">
+  <h3 class="filter-section-title">المقاس</h3>
+  <div class="filter-sizes">
+            <button type="button"
+                class="filter-size-btn"
+                aria-pressed="false"
+                data-term-id="0"
+                onclick="sallaToggleFilter('mw-size-hidden','S')">
+          S        </button>
+              <button type="button"
+                class="filter-size-btn"
+                aria-pressed="false"
+                data-term-id="0"
+                onclick="sallaToggleFilter('mw-size-hidden','M')">
+          M        </button>
+              <button type="button"
+                class="filter-size-btn"
+                aria-pressed="false"
+                data-term-id="0"
+                onclick="sallaToggleFilter('mw-size-hidden','L')">
+          L        </button>
+              <button type="button"
+                class="filter-size-btn"
+                aria-pressed="false"
+                data-term-id="0"
+                onclick="sallaToggleFilter('mw-size-hidden','XL')">
+          XL        </button>
+        </div>
+</div>
 
 <!-- ── التقييم ──────────────────────────────────────────────── -->
 <div class="filter-section">

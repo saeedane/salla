@@ -30,14 +30,14 @@ function head_html($title,$desc,$canon){
    '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700;800&display=swap">'."\n".
    '<link rel="stylesheet" href="/assets/css/theme.min.css'.$v.'">'."\n".
    '<link rel="stylesheet" href="/assets/css/product-card.css'.$v.'">'."\n".
-   '<link rel="stylesheet" href="/assets/css/footer-row.css'.$v.'">'."\n".
+   '<link rel="stylesheet" href="/assets/css/footer-row.css'.$v.'">'."\n".'<link rel="stylesheet" href="/assets/css/static-overrides.css'.$v.'">'."\n".
    '<style>@media (max-width: 767px){body.single-product .salla-single-main .single-thumbs-row .thumb{width:68px!important;height:68px!important;flex:0 0 68px!important}body.single-product .salla-single-main .single-main-img-wrap{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:3/2!important}body.single-product .salla-single-main .single-swatches{min-width:0;max-width:100%;column-gap:6px;row-gap:6px}body.single-product .salla-single-main .single-swatches .swatch{width:24px;height:24px;flex:0 0 24px}}</style>'."\n".
    $css."\n";
 }
 function foot_html(){
   global $S;
   $data = ['ajaxUrl'=>'/static-ajax','nonce'=>'static','cartUrl'=>'/cart/','currency'=>$S['currency'],'isRtl'=>'true','lang'=>'ar','langSwitchUrl'=>['ar'=>'#','en'=>'#'],'i18n'=>['addedToCart'=>'تمت الإضافة للسلة','addedToWish'=>'تمت الإضافة للمفضلة','removedFromWish'=>'تمت الإزالة من المفضلة','viewCart'=>'عرض السلة','error'=>'حدث خطأ، يرجى المحاولة مرة أخرى']];
-  file_put_contents(OUT.'/assets/js/store-data.js','window.SALLA_STORE='.json_encode(['whatsapp'=>$S['whatsapp'],'currency'=>$S['currency'],'name'=>$S['name'],'products'=>$GLOBALS['PRODUCTS']],JSON_UNESCAPED_UNICODE).';');
+  file_put_contents(OUT.'/assets/js/store-data.js','window.SALLA_STORE='.json_encode(['whatsapp'=>$S['whatsapp'],'currency'=>$S['currency'],'name'=>$S['name'],'colors'=>$GLOBALS['COLORS'],'products'=>$GLOBALS['PRODUCTS']],JSON_UNESCAPED_UNICODE).';');
   return '<script>var sallaData='.json_encode($data,JSON_UNESCAPED_UNICODE).';</script>'."\n".'<script src="/assets/js/store-data.js?v=static1"></script>'."\n".
    '<script src="/assets/js/jquery.min.js"></script>'."\n".
    '<script src="/assets/js/static-store.js?v=static1"></script>'."\n".
@@ -133,12 +133,16 @@ $co='<main id="site-content" class="salla-wc-main site-main woocommerce-checkout
    <div class="sco-card" id="sco-billing"><div class="sco-card__head"><span class="sco-card__step-num">1</span><div><h2 class="sco-card__title">بيانات التوصيل</h2><p class="sco-card__sub">اسمك وعنوانك لإتمام الطلب</p></div></div><div class="sco-card__body"><div class="woocommerce-billing-fields__field-wrapper">'
    .$field('name','الاسم الكامل','الاسم الكامل').$field('phone','رقم الجوال','05xxxxxxxx','tel').$field('city','المدينة','المدينة').$field('address','العنوان','الحي، الشارع، رقم المبنى').'</div></div></div>
    <div class="sco-card" id="sco-notes"><div class="sco-card__head"><span class="sco-card__step-num">2</span><div><h2 class="sco-card__title">ملاحظات إضافية</h2><p class="sco-card__sub">أي تعليمات خاصة للتوصيل؟</p></div></div><div class="sco-card__body"><p class="form-row form-row-wide"><textarea name="notes" id="notes" class="input-text" rows="3" placeholder="ملاحظات الطلب (اختياري)"></textarea></p></div></div>
-   <div class="sco-secure-note"><span class="sco-secure-note__text">سيتم إرسال تفاصيل طلبك إلى المتجر عبر واتساب لتأكيده معك.</span></div>
+   <div class="sco-card" id="sco-payment"><div class="sco-card__head"><span class="sco-card__step-num">3</span><div><h2 class="sco-card__title">طريقة الدفع</h2><p class="sco-card__sub">اختاري الطريقة المناسبة لكِ</p></div></div><div class="sco-card__body"><div class="mw-pay-options">
+    <label class="mw-pay-opt is-active"><input type="radio" name="payment_method" value="card" checked><span class="mw-pay-opt__radio"></span><span class="mw-pay-opt__text"><strong>الدفع بالبطاقة</strong><small>مدى / فيزا / ماستركارد</small></span><span class="mw-pay-opt__ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg></span></label>
+    <label class="mw-pay-opt"><input type="radio" name="payment_method" value="cod"><span class="mw-pay-opt__radio"></span><span class="mw-pay-opt__text"><strong>الدفع عند الاستلام (كاش)</strong><small>ادفعي نقداً عند وصول الطلب</small></span><span class="mw-pay-opt__ico"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg></span></label>
+   </div></div></div>
+   <div class="sco-secure-note"><span class="sco-secure-note__text">بياناتك آمنة ولا يتم تخزين أي معلومات دفع.</span></div>
   </div></div>
   <div class="sco-right"><div class="sco-right__sticky"><div class="sco-summary"><div class="sco-summary__head"><h3 class="sco-summary__title">ملخّص طلبك</h3><span class="sco-summary__count" id="co-count"></span></div>
    <div class="sco-summary__items" id="co-items"></div>
    <div class="sco-summary__totals"><div id="order_review" class="woocommerce-checkout-review-order"><table class="shop_table woocommerce-checkout-review-order-table"><tfoot><tr class="cart-subtotal"><th>المجموع الفرعي</th><td id="co-sub"></td></tr><tr class="shipping"><th>الشحن</th><td>يُحدد عند التأكيد</td></tr><tr class="order-total"><th>الإجمالي</th><td><strong id="co-total"></strong></td></tr></tfoot></table>
-   <button type="submit" class="button alt" id="place_order" style="width:100%;margin-top:1rem;height:52px;border-radius:999px;background:var(--brand);color:#fff;border:0;font-weight:700;font-size:15px;cursor:pointer">إرسال الطلب عبر واتساب</button></div></div></div></div></div>
+   <button type="submit" class="button alt" id="place_order" style="width:100%;margin-top:1rem;height:52px;border-radius:999px;background:var(--brand);color:#fff;border:0;font-weight:700;font-size:15px;cursor:pointer">تأكيد الطلب والدفع</button></div></div></div></div></div>
  </form></div></main>';
 write_page('checkout/index.html',render_page('إتمام الطلب — '.$S['name'],'إتمام الطلب','/checkout/',['woocommerce-checkout','woocommerce-page'],$co));
 
