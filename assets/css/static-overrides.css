@@ -4,9 +4,6 @@
 /* المتجر: 4 بطاقات في الصف */
 @media (min-width:1024px){body #products-grid.products-grid:not(.list-view),body .products-grid#products-grid:not(.list-view){grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:1rem!important}}
 @media (min-width:768px) and (max-width:1023px){body #products-grid.products-grid:not(.list-view){grid-template-columns:repeat(3,minmax(0,1fr))!important}}
-/* خط الفوتر أصغر */
-html body .site-footer .footer-col:not(#_) :is(h2,h3,h4,.widget-title){font-size:15px!important}
-html body .site-footer .footer-col:not(#_) :is(p,a,li,span,.textwidget){font-size:13px!important;line-height:1.9}
 /* طريقة الدفع */
 .mw-pay-options{display:grid;gap:12px}
 .mw-pay-opt{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1.5px solid #e4e4e4;border-radius:14px;cursor:pointer;background:#fff;transition:border-color .2s,background .2s}

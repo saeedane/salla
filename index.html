@@ -10,10 +10,10 @@
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/css/theme.min.css?v=static2">
-<link rel="stylesheet" href="/assets/css/product-card.css?v=static2">
-<link rel="stylesheet" href="/assets/css/footer-row.css?v=static2">
-<link rel="stylesheet" href="/assets/css/static-overrides.css?v=static2">
+<link rel="stylesheet" href="/assets/css/theme.min.css?v=static3">
+<link rel="stylesheet" href="/assets/css/product-card.css?v=static3">
+<link rel="stylesheet" href="/assets/css/footer-row.css?v=static3">
+<link rel="stylesheet" href="/assets/css/static-overrides.css?v=static3">
 <style>@media (max-width: 767px){body.single-product .salla-single-main .single-thumbs-row .thumb{width:68px!important;height:68px!important;flex:0 0 68px!important}body.single-product .salla-single-main .single-main-img-wrap{width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:3/2!important}body.single-product .salla-single-main .single-swatches{min-width:0;max-width:100%;column-gap:6px;row-gap:6px}body.single-product .salla-single-main .single-swatches .swatch{width:24px;height:24px;flex:0 0 24px}}</style>
 <style id="salla-customizer-css">
 /* ── Salla Customizer overrides ── */
@@ -734,7 +734,29 @@ html[dir="rtl"] .topbar-email {
           </div>
     <div class="topbar-actions">
 
-      
+      <!-- ════ LANGUAGE SWITCHER ════ -->
+      <div class="lang-switcher" id="lang-switcher">
+        <button class="lang-btn" id="lang-btn" aria-label="Language" aria-haspopup="true" aria-expanded="false">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          <span class="lang-label">العربية</span>
+          <svg class="lang-arrow" width="10" height="10" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.085l3.71-3.755a.75.75 0 111.08 1.04l-4.25 4.3a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+        <div class="lang-dropdown" id="lang-dropdown" role="menu" aria-hidden="true">
+          <a href="#" class="lang-option lang-option--active" role="menuitem" data-lang="ar">
+            <span>العربية</span>
+            <svg class="lang-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </a>
+          <a href="#" class="lang-option" role="menuitem" data-lang="en">
+            <span>English</span>
+          </a>
+        </div>
+      </div><!-- /.lang-switcher -->
 
     </div>
   </div>
@@ -3123,9 +3145,9 @@ html[dir="rtl"] .topbar-email {
 <div id="toast" role="alert" aria-live="polite"></div>
 
 <script>var sallaData={"ajaxUrl":"\/static-ajax","nonce":"static","cartUrl":"\/cart\/","currency":"ر.س","isRtl":"true","lang":"ar","langSwitchUrl":{"ar":"#","en":"#"},"i18n":{"addedToCart":"تمت الإضافة للسلة","addedToWish":"تمت الإضافة للمفضلة","removedFromWish":"تمت الإزالة من المفضلة","viewCart":"عرض السلة","error":"حدث خطأ، يرجى المحاولة مرة أخرى"}};</script>
-<script src="/assets/js/store-data.js?v=static2"></script>
+<script src="/assets/js/store-data.js?v=static3"></script>
 <script src="/assets/js/jquery.min.js"></script>
-<script src="/assets/js/static-store.js?v=static2"></script>
-<script src="/assets/js/main.min.js?v=static2" defer></script>
+<script src="/assets/js/static-store.js?v=static3"></script>
+<script src="/assets/js/main.min.js?v=static3" defer></script>
 </body>
 </html>
