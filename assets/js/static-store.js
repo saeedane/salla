@@ -116,7 +116,7 @@
       if(!rs.length){root.innerHTML='<div class="mw-empty-cart-state"><div class="mw-empty-cart-icon"><svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div><h2 class="mw-empty-cart-title">سلتك فارغة</h2><p class="mw-empty-cart-desc">لم تضيفي أي منتجات بعد. تصفحي مجموعتنا واختاري ما يعجبك.</p><a href="/shop/" class="mw-cart-cta-btn">تصفح المتجر</a></div>';return}
       var tr=rs.map(function(r){var p=r.p,sub=priceOf(p)*r.i.qty;
         return '<tr class="woocommerce-cart-form__cart-item cart_item" data-k="'+p.id+'|'+esc(r.i.opts)+'"><td class="product-remove"><a href="#" class="remove mw-cart-remove" data-act="rm" aria-label="إزالة">×</a></td>'+
-        '<td class="product-thumbnail"><a href="/product/'+p.slug+'/" class="mw-cart-img-link"><img src="/assets/img/products/p'+p.id+'.svg" alt="" width="80" height="80"></a></td>'+
+        '<td class="product-thumbnail"><a href="/product/'+p.slug+'/" class="mw-cart-img-link"><img src="/assets/img/products/p'+p.id+'.jpg" alt="" width="80" height="80"></a></td>'+
         '<td class="product-name" data-title="المنتج"><a href="/product/'+p.slug+'/" class="mw-cart-product-name">'+esc(p.name)+'</a>'+(r.i.opts?'<dl class="variation"><dd>'+esc(r.i.opts)+'</dd></dl>':'')+'</td>'+
         '<td class="product-price" data-title="السعر">'+money(priceOf(p))+'</td>'+
         '<td class="product-quantity" data-title="الكمية"><div class="quantity"><button type="button" data-act="dec" class="qty-btn">−</button> <span class="qty-num">'+r.i.qty+'</span> <button type="button" data-act="inc" class="qty-btn">+</button></div></td>'+
@@ -146,7 +146,7 @@
     var rs=rows();
     if(!rs.length){document.getElementById('checkout-root').insertAdjacentHTML('beforeend','<div class="mw-empty-cart-state" style="padding:40px 16px"><h2 class="mw-empty-cart-title">سلتك فارغة</h2><a href="/shop/" class="mw-cart-cta-btn">تصفح المتجر</a></div>');form.style.display='none';return}
     document.getElementById('co-count').textContent=count()+' منتج';
-    document.getElementById('co-items').innerHTML=rs.map(function(r){var p=r.p;return '<div class="sco-item"><div class="sco-item__img-wrap"><img class="sco-item__img" src="/assets/img/products/p'+p.id+'.svg" alt="" width="60" height="60"><span class="sco-item__qty">'+r.i.qty+'</span></div><div class="sco-item__info"><p class="sco-item__name">'+esc(p.name)+'</p>'+(r.i.opts?'<p class="sco-item__variant">'+esc(r.i.opts)+'</p>':'')+'</div><div class="sco-item__price">'+money(priceOf(p)*r.i.qty)+'</div></div>'}).join('');
+    document.getElementById('co-items').innerHTML=rs.map(function(r){var p=r.p;return '<div class="sco-item"><div class="sco-item__img-wrap"><img class="sco-item__img" src="/assets/img/products/p'+p.id+'.jpg" alt="" width="60" height="60"><span class="sco-item__qty">'+r.i.qty+'</span></div><div class="sco-item__info"><p class="sco-item__name">'+esc(p.name)+'</p>'+(r.i.opts?'<p class="sco-item__variant">'+esc(r.i.opts)+'</p>':'')+'</div><div class="sco-item__price">'+money(priceOf(p)*r.i.qty)+'</div></div>'}).join('');
     var t=totals();document.getElementById('co-sub').textContent=money(t);document.getElementById('co-total').textContent=money(t);
     form.addEventListener('submit',function(e){
       e.preventDefault();

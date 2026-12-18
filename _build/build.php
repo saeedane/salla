@@ -62,7 +62,7 @@ function write_page($rel,$html){ $f=OUT.'/'.$rel; @mkdir(dirname($f),0777,true);
 $widgetMap=['salla_hero_carousel'=>'Salla_Widget_Hero_Carousel','salla_categories'=>'Salla_Widget_Categories','salla_featured_products'=>'Salla_Widget_Featured_Products','salla_exclusive_slider'=>'Salla_Widget_Exclusive_Slider','salla_testimonials'=>'Salla_Widget_Testimonials','salla_service_highlights'=>'Salla_Widget_Service_Highlights','salla_video_section'=>'Salla_Widget_Video_Section','salla_product_tabs'=>'Salla_Widget_Product_Tabs','salla_banner_split'=>'Salla_Widget_Banner_Split','salla_cta_banner'=>'Salla_Widget_CTA_Banner'];
 $GLOBALS['_named']=[9001=>'cta',9002=>'banner',9003=>'video'];
 function fix_images($settings,$named){
-  foreach($settings as $k=>$v){ if(is_array($v)){ if(isset($v['url'])&&preg_match('#^https?://#',$v['url'])&&!str_contains($v['url'],'youtube')&&!str_contains($v['url'],'.svg')){ $v['url']='/assets/img/'.$named.'.svg'; $v['id']=array_search($named,$GLOBALS['_named'])?:9002; $settings[$k]=$v; } elseif(!isset($v['url'])) $settings[$k]=fix_images($v,$named); } }
+  foreach($settings as $k=>$v){ if(is_array($v)){ if(isset($v['url'])&&preg_match('#^https?://#',$v['url'])&&!str_contains($v['url'],'youtube')&&!str_contains($v['url'],'.svg')){ $v['url']='/assets/img/'.$named.'.jpg'; $v['id']=array_search($named,$GLOBALS['_named'])?:9002; $settings[$k]=$v; } elseif(!isset($v['url'])) $settings[$k]=fix_images($v,$named); } }
   return $settings;
 }
 $demo=json_decode(file_get_contents(THEME.'/inc/homepage-demo.json'),true);
@@ -77,9 +77,9 @@ foreach($demo['content'] as $sec){
       $named=['salla_cta_banner'=>'cta','salla_video_section'=>'video'][$w['widgetType']]??'banner';
       $w['settings']=fix_images($w['settings'],$named);
       if($w['widgetType']==='salla_hero_carousel'){ $w['settings']['slides']=[
-        ['image'=>'/assets/img/hero1.svg','badge'=>'مجموعة جديدة','title'=>'أناقة تليق بكِ في كل مناسبة','text'=>'اكتشفي أحدث تشكيلاتنا المختارة بعناية لتعكس شخصيتكِ المميزة.','button_text'=>'تسوقي الآن','product_url'=>['url'=>'/shop/']],
-        ['image'=>'/assets/img/hero2.svg','badge'=>'عروض حصرية','title'=>'تألقي بأجمل الأزياء العصرية','text'=>'مجموعة فاخرة من أرقى التصاميم التي تجمع بين الأصالة والحداثة.','button_text'=>'اكتشفي العروض','product_url'=>['url'=>'/shop/']],
-        ['image'=>'/assets/img/hero3.svg','badge'=>'جودة عالية','title'=>'إشراقة جمالك تبدأ من هنا','text'=>'أجود الخامات وأحدث التصاميم لتكوني دائماً في قمة الأناقة.','button_text'=>'اكتشفي المزيد','product_url'=>['url'=>'/shop/']]]; }
+        ['image'=>'/assets/img/hero1.jpg','badge'=>'مجموعة جديدة','title'=>'أناقة تليق بكِ في كل مناسبة','text'=>'اكتشفي أحدث تشكيلاتنا المختارة بعناية لتعكس شخصيتكِ المميزة.','button_text'=>'تسوقي الآن','product_url'=>['url'=>'/shop/']],
+        ['image'=>'/assets/img/hero2.jpg','badge'=>'عروض حصرية','title'=>'تألقي بأجمل الأزياء العصرية','text'=>'مجموعة فاخرة من أرقى التصاميم التي تجمع بين الأصالة والحداثة.','button_text'=>'اكتشفي العروض','product_url'=>['url'=>'/shop/']],
+        ['image'=>'/assets/img/hero3.jpg','badge'=>'جودة عالية','title'=>'إشراقة جمالك تبدأ من هنا','text'=>'أجود الخامات وأحدث التصاميم لتكوني دائماً في قمة الأناقة.','button_text'=>'اكتشفي المزيد','product_url'=>['url'=>'/shop/']]]; }
       $inst=new $cls(['id'=>$w['id'],'settings'=>$w['settings']]);
       $out=$inst->render_to_string();
       $out=salla_apply_live_title_alignment($out,$inst);

@@ -50,10 +50,10 @@ function get_template_part($slug,$name=null){ $f=THEME.'/'.$slug.($name?"-$name"
 /* ── attachments → صور بديلة ── */
 function salla_img_map($id){
   $id=(int)$id;
-  if($id>=1001&&$id<=1100) return '/assets/img/products/p'.($id-1000).'.svg';
-  if($id>=2001&&$id<=2010) return '/assets/img/cat'.(($id-2001)%6+1).'.svg';
+  if($id>=1001&&$id<=1100) return '/assets/img/products/p'.($id-1000).'.jpg';
+  if($id>=2001&&$id<=2010) return '/assets/img/cat'.(($id-2001)%6+1).'.jpg';
   if($id>=3001&&$id<=3010) return '/assets/img/avatar'.(($id-3001)%6+1).'.svg';
-  return ['hero1'=>'/assets/img/hero1.svg','hero2'=>'/assets/img/hero2.svg','hero3'=>'/assets/img/hero3.svg','banner'=>'/assets/img/banner.svg','cta'=>'/assets/img/cta.svg','video'=>'/assets/img/video.svg'][$GLOBALS['_named'][$id]??'']??'/assets/img/banner.svg';
+  return ['hero1'=>'/assets/img/hero1.jpg','hero2'=>'/assets/img/hero2.jpg','hero3'=>'/assets/img/hero3.jpg','banner'=>'/assets/img/banner.jpg','cta'=>'/assets/img/cta.jpg','video'=>'/assets/img/video.jpg'][$GLOBALS['_named'][$id]??'']??'/assets/img/banner.jpg';
 }
 function wp_get_attachment_image_url($id,$size='full'){return salla_img_map($id);}
 function wp_get_attachment_image($id,$size='',$icon=false,$attr=[]){ $a=''; foreach((array)$attr as $k=>$v)$a.=' '.$k.'="'.esc_attr($v).'"'; return '<img src="'.salla_img_map($id).'"'.$a.'>'; }
@@ -65,7 +65,7 @@ function WC(){static $w=null;if(!$w){$w=new stdClass;$w->cart=new SallaCartStub;
 function wc_get_page_id($p){return 'page:'.$p;} function wc_get_cart_url(){return '/cart/';} function wc_get_checkout_url(){return '/checkout/';}
 function get_woocommerce_currency(){return 'SAR';} function get_woocommerce_currency_symbol(){return $GLOBALS['STORE']['currency'];} function get_woocommerce_currencies(){return ['SAR'=>'ريال سعودي'];}
 function wc_price($p){return '<span class="woocommerce-Price-amount amount"><bdi>'.number_format((float)$p,0).'&nbsp;<span class="woocommerce-Price-currencySymbol">'.$GLOBALS['STORE']['currency'].'</span></bdi></span>';}
-function wc_placeholder_img_src(){return '/assets/img/products/p1.svg';}
+function wc_placeholder_img_src(){return '/assets/img/products/p1.jpg';}
 function get_permalink($id=0){ if(is_string($id)&&str_starts_with($id,'page:')){$p=substr($id,5);return $p==='myaccount'?'/cart/':'/'.$p.'/';} foreach($GLOBALS['PRODUCTS'] as $p) if($p['id']==$id) return '/product/'.$p['slug'].'/'; return '/'; }
 function taxonomy_exists($t){return true;}
 function get_terms($a){ $o=[];foreach($GLOBALS['CATS'] as $i=>$c){$o[]=(object)['term_id'=>$i+1,'name'=>$c['name'],'slug'=>$c['slug'],'count'=>5];} return array_slice($o,0,$a['number']??99);}
