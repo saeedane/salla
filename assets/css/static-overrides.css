@@ -55,3 +55,30 @@ html body .salla-wc-main.woocommerce-cart{padding-top:3rem!important}
 @media (max-width:767px){.mw-cart-table td.product-thumbnail{width:auto}}
 .mw-step-sep{transform:none!important}
 .mw-cart-wrap{margin-top:0!important}
+
+/* ═══ تخطيط الفوتر (3 أعمدة + شريط سفلي) ═══ */
+html body .site-footer .footer-col--brand .footer-logo{display:inline-block;margin:0 0 14px}
+html body .site-footer .footer-col--brand .footer-about{max-width:460px;margin:0 0 16px;line-height:1.9;color:var(--footer-text-muted,hsla(0,0%,100%,.75))}
+html body .site-footer .footer-col--brand .footer-social:not(#_){margin:0 0 18px!important}
+html body .site-footer .footer-vat{display:flex;align-items:center;gap:12px}
+html body .site-footer .footer-vat-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;width:58px;height:50px;border-radius:8px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;line-height:1.1;flex:none}
+html body .site-footer .footer-vat-badge b{font-size:16px!important;font-weight:800;letter-spacing:.5px}
+html body .site-footer .footer-vat-badge i{font-style:normal;font-size:7px!important;margin-top:3px;opacity:.9}
+html body .site-footer .footer-vat-text{display:flex;flex-direction:column;gap:2px}
+html body .site-footer .footer-vat-text small{font-size:12px!important;opacity:.8}
+html body .site-footer .footer-vat-text strong{font-size:15px!important;color:#fff;letter-spacing:.5px}
+html body .site-footer .footer-col--secondary ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+html body .site-footer .footer-contact{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+html body .site-footer .footer-contact li{display:flex;align-items:center;gap:10px}
+html body .site-footer .footer-contact a{unicode-bidi:plaintext}
+html body .site-footer .footer-contact-ico{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;flex:none}
+html body .site-footer .widget-title{margin:0 0 16px}
+@media (min-width:768px){
+  html body .site-footer .footer-main .footer-grid:not(#_):not(#__){grid-auto-flow:row!important;grid-auto-columns:auto!important;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr)!important;gap:2.5rem!important}
+  html body .site-footer .footer-bottom-inner:not(#_):not(#__){display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:1rem!important;direction:rtl;text-align:start!important;border-top:1px solid rgba(255,255,255,.2)!important;padding-top:1rem!important}
+  html body .site-footer .footer-bottom-inner .footer-copyright:not(#_){order:0;width:auto;text-align:start!important;white-space:normal}
+  html body .site-footer .footer-bottom-inner .footer-payment-icons:not(#_){order:0;width:auto;flex-wrap:nowrap;justify-content:center}
+}
+html body .site-footer .footer-payment-icons:not(#_){display:flex;align-items:center;gap:.9rem;background:#fff;border-radius:999px;padding:.45rem 1.1rem}
+html body .site-footer .footer-payment-icons .pay-badge:not(#_){background:transparent;border:0;border-radius:0;padding:0;min-width:0;height:auto}
+@media (max-width:767px){html body .site-footer .footer-bottom-inner{border-top:1px solid rgba(255,255,255,.2)!important;padding-top:1rem!important}}
