@@ -63,7 +63,7 @@ html body .site-footer .footer-col--brand .footer-social:not(#_){margin:0 0 18px
 html body .site-footer .footer-vat{display:flex;align-items:center;gap:12px}
 html body .site-footer .footer-vat-badge{display:flex;flex-direction:column;align-items:center;justify-content:center;width:58px;height:50px;border-radius:8px;border:1.5px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);color:#fff;line-height:1.1;flex:none}
 html body .site-footer .footer-vat-badge b{font-size:16px!important;font-weight:800;letter-spacing:.5px}
-html body .site-footer .footer-vat-badge i{font-style:normal;font-size:7px!important;margin-top:3px;opacity:.9}
+html body .site-footer .footer-vat-badge i{text-align:center;font-style:normal;font-size:7px!important;margin-top:3px;opacity:.9}
 html body .site-footer .footer-vat-text{display:flex;flex-direction:column;gap:2px}
 html body .site-footer .footer-vat-text small{font-size:12px!important;opacity:.8}
 html body .site-footer .footer-vat-text strong{font-size:15px!important;color:#fff;letter-spacing:.5px}
